@@ -12,24 +12,26 @@ export default function Index() {
     icon_name: keyof typeof import('@expo/vector-icons').MaterialIcons.glyphMap;
     component: JSX.Element;
   }[] = [
-    {
-      name: 'Inicio',
-      icon_name: 'home',
-      component: <Inicio />
-    },
-    {
-      name: 'Estadisticas',
-      icon_name: 'insert-chart',
-      component: <Estadisticas />
-    }
-  ];
+      {
+        name: 'Inicio',
+        icon_name: 'home',
+        component: <Inicio />
+      },
+      {
+        name: 'Estadisticas',
+        icon_name: 'insert-chart',
+        component: <Estadisticas />
+      }
+    ];
 
   const [Pantalla, setPantalla] = useState<JSX.Element>(<Inicio />);
 
   return (
     <Container>
       <Header opciones={opciones} setPantalla={setPantalla} />
-      {Pantalla}
+      <ContentContainer>
+        {Pantalla}
+      </ContentContainer>
       <Footer />
     </Container>
   );
@@ -37,7 +39,10 @@ export default function Index() {
 
 const Container = styled.View`
   flex: 1;
-  align-items: center;
-  justify-content: center;
   background-color: ${Colors.background};
+`;
+
+const ContentContainer = styled.View`
+  flex: 1;
+  width: 100%;
 `;
