@@ -5,6 +5,7 @@ import { styled } from 'styled-components/native';
 interface ContenedorColmenasProps {
   colmenas: Colmena[];
   mostrarUltimaRevision: boolean;
+  onPress: (id: string) => void;
 }
 
 interface TextEstadoProps {
@@ -15,12 +16,12 @@ interface CardProps {
   esUltima?: boolean;
 }
 
-export const ContenedorColmenas = ({ colmenas, mostrarUltimaRevision }: ContenedorColmenasProps) => {
+export const ContenedorColmenas = ({ colmenas, mostrarUltimaRevision, onPress }: ContenedorColmenasProps) => {
 
   return (
     <Container>
       {colmenas.map((colmena, index) => (
-        <ColmenaCard key={colmena.id} esUltima={index === colmenas.length - 1}>
+        <ColmenaCard key={colmena.id} esUltima={index === colmenas.length - 1} onPress={() => onPress(colmena.id)}>
           <TextName>{colmena.name}</TextName>
           <TextUbicacion>{colmena.ubicacion}</TextUbicacion>
           <ContenedorDescripcion>
@@ -44,7 +45,7 @@ const Container = styled.View`
   border-radius: 12px; /* Bordes más redondeados */
 `;
 
-const ColmenaCard = styled.View<CardProps>`
+const ColmenaCard = styled.TouchableOpacity<CardProps>`
   width: 100%;
   padding: 15px;
   border-bottom-width: 1px;
