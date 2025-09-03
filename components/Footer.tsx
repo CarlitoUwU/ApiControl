@@ -4,7 +4,7 @@ import { Colors } from '@/constants/Colors';
 export const Footer = () => {
   return (
     <Container>
-      <Text>ApiControl - Gestion de Colmenas</Text>
+      <Text>ApiControl © 2025 - Gestion de Colmenas</Text>
     </Container>
   );
 }
